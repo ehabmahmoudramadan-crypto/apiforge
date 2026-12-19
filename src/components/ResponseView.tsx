@@ -3,7 +3,7 @@ import type { AssertionOutcome, HttpResult } from '../lib/types';
 import type { Prepared } from '../lib/http';
 import { prettyBody } from '../lib/http';
 import { Check, Cross, Play, Clock } from './icons';
-import { CopyButton, EmptyState, InlineError, JsonView } from './ui';
+import { CopyButton, EmptyState, InlineError, JsonView, useCountUp } from './ui';
 
 interface Props {
   summary: { endpoints: number; assertions: number; environments: number };
@@ -30,6 +30,9 @@ function formatBytes(bytes: number): string {
 }
 
 export function ResponseView({ summary, result, prepared, outcomes, sending, onSend }: Props) {
+  const endpoints = useCountUp(summary.endpoints);
+  const assertions = useCountUp(summary.assertions);
+  const environments = useCountUp(summary.environments);
   const [tab, setTab] = useState<Tab>('body');
   const failed = outcomes.filter((o) => !o.passed).length;
   const bodyText = result ? prettyBody(result.body) : '';
@@ -215,15 +218,15 @@ export function ResponseView({ summary, result, prepared, outcomes, sending, onS
             </div>
             <div className="idle-meta">
               <div>
-                <b>{summary.endpoints}</b>
+                <b>{endpoints}</b>
                 <span>endpoints in this collection</span>
               </div>
               <div>
-                <b>{summary.assertions}</b>
+                <b>{assertions}</b>
                 <span>assertions armed</span>
               </div>
               <div>
-                <b>{summary.environments}</b>
+                <b>{environments}</b>
                 <span>environments loaded</span>
               </div>
             </div>

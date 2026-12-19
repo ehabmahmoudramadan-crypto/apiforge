@@ -62,6 +62,7 @@ export default function App() {
   const [running, setRunning] = useState(false);
   const [progress, setProgress] = useState<{ done: number; total: number; current: string } | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [railOpen, setRailOpen] = useState(false);
   const [paletteQuery, setPaletteQuery] = useState('');
   const [toast, setToast] = useState<string | null>(null);
   const [storageError, setStorageError] = useState<string | null>(null);
@@ -320,6 +321,16 @@ export default function App() {
       </header>
 
       <div className="body-grid">
+        <button
+          type="button"
+          className="rail-toggle"
+          onClick={() => setRailOpen((open) => !open)}
+          aria-expanded={railOpen}
+          aria-controls="collections-rail"
+        >
+          <Layers size={13} /> Collections
+        </button>
+        <div id="collections-rail" className={`rail-holder ${railOpen ? 'open' : ''}`}>
         <Rail
           collections={collections}
           activeRequestId={request?.id ?? ''}
@@ -335,8 +346,10 @@ export default function App() {
           lastRun={lastRun}
           onNewRequest={addRequest}
         />
+        </div>
+        {railOpen ? <button type="button" className="rail-scrim" aria-label="Close collections" onClick={() => setRailOpen(false)} /> : null}
 
-        <main className="pane">
+        <main className="pane view-enter" key={view}>
           {view === 'workspace' && request ? (
             <Builder
               request={request}

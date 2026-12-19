@@ -1,7 +1,7 @@
 import type { Collection, Environment, RunRecord } from '../lib/types';
 import { summarise } from '../lib/runner';
 import { Play, Stop, Check, Cross } from './icons';
-import { EmptyState } from './ui';
+import { EmptyState, useCountUp } from './ui';
 
 interface Props {
   collection: Collection;
@@ -22,6 +22,9 @@ function time(iso: string): string {
 
 export function RunnerPanel({ collection, environment, run, history, running, progress, onRun, onStop, onPickRun }: Props) {
   const summary = run ? summarise(run) : null;
+  const sent = useCountUp(summary?.requests ?? 0);
+  const passed = useCountUp(summary?.passed ?? 0);
+  const failed = useCountUp(summary?.failed ?? 0);
 
   return (
     <div>
@@ -55,15 +58,15 @@ export function RunnerPanel({ collection, environment, run, history, running, pr
         {summary ? (
           <div className="grid-2">
             <div className="stat">
-              <b>{summary.requests}</b>
+              <b>{sent}</b>
               <span>requests sent</span>
             </div>
             <div className={`stat ${summary.failed === 0 ? 'good' : 'bad'}`}>
-              <b>{summary.passed}</b>
+              <b>{passed}</b>
               <span>assertions passed</span>
             </div>
             <div className={`stat ${summary.failed === 0 ? '' : 'bad'}`}>
-              <b>{summary.failed}</b>
+              <b>{failed}</b>
               <span>assertions failed</span>
             </div>
             <div className="stat">

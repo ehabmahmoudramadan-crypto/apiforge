@@ -1042,3 +1042,73 @@ table.plain td.num { font-family: var(--font-mono); font-variant-numeric: tabula
   display: block;
   margin-top: 2px;
 }
+
+/* ---------- motion, counters and the phone layout ---------- */
+
+.view-enter { animation: view-in 240ms var(--ease) both; }
+@keyframes view-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+.rail-toggle {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  margin: 10px 12px 0;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ink-800);
+  color: var(--bone-dim);
+  font-size: 12px;
+  width: fit-content;
+}
+.rail-holder { display: contents; }
+.rail-scrim { display: none; }
+
+@media (max-width: 860px) {
+  .rail-toggle { display: inline-flex; }
+  .rail-holder {
+    display: block;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(300px, 84vw);
+    z-index: 70;
+    transform: translateX(-102%);
+    transition: transform 220ms var(--ease);
+    box-shadow: 12px 0 40px rgba(0, 0, 0, 0.5);
+  }
+  .rail-holder.open { transform: none; }
+  .rail-holder .rail { height: 100%; display: flex; }
+  .rail-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    background: rgba(6, 5, 4, 0.6);
+    border: 0;
+    animation: fade 160ms var(--ease);
+  }
+  .body-grid { grid-template-columns: minmax(0, 1fr); }
+  .request-line { grid-template-columns: auto minmax(0, 1fr); }
+  .request-line .btn-primary { grid-column: 1 / -1; }
+  .idle-deck { padding: 22px 18px; }
+  .idle-deck h2 { font-size: 24px; }
+  .idle-meta { grid-template-columns: 1fr; }
+  .topbar { gap: 8px; padding: 0 10px; }
+  .brand-build, .topbar-divider { display: none; }
+}
+
+@media (max-width: 860px) {
+  .statusbar { gap: 10px; overflow: hidden; font-size: 9.5px; }
+  .statusbar .seg:nth-child(3), .statusbar .seg:nth-child(4) { display: none; }
+  .topbar .btn:not(.btn-primary), .topbar .env-pick select { display: none; }
+  .topbar .env-pick { padding: 0 8px; }
+  .btn-primary { padding: 0 12px; }
+  .pane { min-height: 62vh; }
+  .pane-response { min-height: 70vh; }
+  .builder-foot { gap: 10px; font-size: 10px; overflow: hidden; }
+  .builder-foot .foot-host { display: none; }
+  .tabs { overflow-x: auto; }
+}
