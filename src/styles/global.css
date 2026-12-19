@@ -819,3 +819,29 @@ table.plain td.num { font-family: var(--font-mono); font-variant-numeric: tabula
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* ---------- builder footer ---------- */
+
+.builder-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 14px;
+  height: 30px;
+  border-top: 1px solid var(--line-soft);
+  background: var(--ink-850);
+  font-size: 11px;
+  color: var(--bone-dim);
+  flex: none;
+}
+.builder-foot .foot-item { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.builder-foot .label { font-size: 9px; }
+.builder-foot .foot-host { margin-left: auto; color: var(--dim); font-size: 10.5px; max-width: 40%; }
+
+/* A faint warm wash so large empty panes do not read as flat black. */
+.pane {
+  background-image:
+    radial-gradient(120% 90% at 12% -10%, rgba(255, 92, 40, 0.05), transparent 60%),
+    radial-gradient(80% 70% at 100% 0%, rgba(102, 195, 145, 0.03), transparent 55%);
+  background-repeat: no-repeat;
+}

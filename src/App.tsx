@@ -50,7 +50,10 @@ export default function App() {
   const [activeFolderId, setActiveFolderId] = useState(firstFolder?.id ?? '');
   const [activeRequestId, setActiveRequestId] = useState(firstFolder?.requests[0]?.id ?? '');
 
-  const [view, setView] = useState<View>('workspace');
+  const [view, setView] = useState<View>(() => {
+    const fromHash = window.location.hash.replace('#', '') as View;
+    return VIEWS.some((item) => item.id === fromHash) ? fromHash : 'workspace';
+  });
   const [builderTab, setBuilderTab] = useState<BuilderTab>('params');
   const [result, setResult] = useState<HttpResult | null>(null);
   const [prepared, setPrepared] = useState<Prepared | null>(null);
@@ -80,6 +83,14 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.density = density;
   }, [density]);
+
+  // Views are addressable: #perf, #coverage and friends survive a reload and can
+  // be linked to from the README.
+  useEffect(() => {
+    if (window.location.hash.replace('#', '') !== view) {
+      window.history.replaceState(null, '', `#${view}`);
+    }
+  }, [view]);
 
   const notify = useCallback((message: string) => {
     setToast(message);

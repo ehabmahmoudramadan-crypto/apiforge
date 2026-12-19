@@ -496,8 +496,30 @@ export function Builder({ request, environment, tab, onTab, onChange, onSend, se
           </div>
         ) : null}
       </div>
+
+      <div className="builder-foot">
+        <span className="foot-item">
+          <span className="label">env</span> {environment?.name ?? 'none'}
+        </span>
+        <span className="foot-item">
+          <span className="label">auth</span> {auth.kind === 'none' ? 'none' : auth.kind}
+        </span>
+        <span className="foot-item">
+          <span className="label">checks</span> {request.assertions.filter((a) => a.enabled).length}
+        </span>
+        <span className="foot-host mono truncate">{hostOf(prepared.url)}</span>
+      </div>
     </>
   );
+}
+
+function hostOf(url: string): string {
+  try {
+    const parsed = new URL(url);
+    return parsed.host;
+  } catch {
+    return 'url not resolvable yet';
+  }
 }
 
 function isValidJson(text: string): boolean {
