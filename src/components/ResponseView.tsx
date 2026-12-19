@@ -6,6 +6,7 @@ import { Check, Cross, Play, Clock } from './icons';
 import { CopyButton, EmptyState, InlineError, JsonView } from './ui';
 
 interface Props {
+  summary: { endpoints: number; assertions: number; environments: number };
   result: HttpResult | null;
   prepared: Prepared | null;
   outcomes: AssertionOutcome[];
@@ -28,7 +29,7 @@ function formatBytes(bytes: number): string {
   return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
 }
 
-export function ResponseView({ result, prepared, outcomes, sending, onSend }: Props) {
+export function ResponseView({ summary, result, prepared, outcomes, sending, onSend }: Props) {
   const [tab, setTab] = useState<Tab>('body');
   const failed = outcomes.filter((o) => !o.passed).length;
   const bodyText = result ? prettyBody(result.body) : '';
@@ -40,8 +41,9 @@ export function ResponseView({ result, prepared, outcomes, sending, onSend }: Pr
         <span className="title">Response</span>
         {result ? (
           <>
-            <span className={`status-pill ${statusClass(result)}`}>
-              {result.error ? 'no response' : `${result.status} ${result.statusText}`}
+            <span className={`status-hero ${statusClass(result)}`}>
+              <span className="code">{result.error ? 'ERR' : result.status}</span>
+              <span className="word">{result.error ? 'no response' : result.statusText || 'ok'}</span>
             </span>
             <div className="metric">
               <b>{result.timeMs}ms</b>
@@ -192,16 +194,40 @@ export function ResponseView({ result, prepared, outcomes, sending, onSend }: Pr
         </>
       ) : (
         <div className="pane-body">
-          <EmptyState
-            icon={<Play size={16} />}
-            title={sending ? 'Sending' : 'Send something'}
-            body="Pick a request on the left and press Send, or hit the run button to send the whole collection. Responses appear here with their real status, timing and byte count."
-            action={
-              <button type="button" className="btn btn-primary btn-sm" onClick={onSend} disabled={sending}>
-                <Play size={11} /> Send this request
+          <div className="idle-deck">
+            <div className="idle-kicker">
+              <span className="dot" /> {sending ? 'request in flight' : 'ready'}
+            </div>
+            <h2>
+              {sending ? 'Waiting on the wire.' : 'Nothing has been sent yet.'}
+            </h2>
+            <p>
+              Send the request on the left and this pane fills with the real answer: status, round trip, byte count,
+              every header the API exposes, and each assertion evaluated against what came back.
+            </p>
+            <div className="idle-actions">
+              <button type="button" className="btn btn-primary" onClick={onSend} disabled={sending}>
+                <Play size={12} /> Send this request
               </button>
-            }
-          />
+              <span className="idle-hint">
+                <span className="kbd">⌘↵</span> sends from anywhere
+              </span>
+            </div>
+            <div className="idle-meta">
+              <div>
+                <b>{summary.endpoints}</b>
+                <span>endpoints in this collection</span>
+              </div>
+              <div>
+                <b>{summary.assertions}</b>
+                <span>assertions armed</span>
+              </div>
+              <div>
+                <b>{summary.environments}</b>
+                <span>environments loaded</span>
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </section>

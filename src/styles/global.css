@@ -845,3 +845,200 @@ table.plain td.num { font-family: var(--font-mono); font-variant-numeric: tabula
     radial-gradient(80% 70% at 100% 0%, rgba(102, 195, 145, 0.03), transparent 55%);
   background-repeat: no-repeat;
 }
+
+/* ---------- second pass: make the first screen carry the identity ---------- */
+
+/* The request line is the product's front door, so it gets the weight. */
+.request-line {
+  padding: 14px;
+  gap: 10px;
+  background:
+    linear-gradient(90deg, rgba(255, 92, 40, 0.07), transparent 42%),
+    var(--ink-850);
+  border-bottom: 1px solid var(--line);
+}
+.method-select {
+  height: 44px;
+  font-size: 12.5px;
+  padding: 0 26px 0 12px;
+  background-position: calc(100% - 13px) 20px, calc(100% - 9px) 20px;
+  border-color: var(--line-strong);
+}
+.url-input {
+  height: 44px;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  border-color: var(--line-strong);
+  background: var(--ink-900);
+}
+.request-line .btn-primary {
+  height: 44px;
+  padding: 0 20px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Method marks read as blocks of colour rather than tinted text. */
+.method {
+  display: inline-block;
+  padding: 2px 5px;
+  border-radius: 2px;
+  text-align: center;
+  letter-spacing: 0.07em;
+}
+.method.get { background: var(--mint-wash); color: var(--mint); }
+.method.post { background: var(--ember-wash); color: var(--ember); }
+.method.put { background: var(--amber-wash); color: var(--amber); }
+.method.patch { background: rgba(147, 166, 179, 0.14); color: var(--slate); }
+.method.delete { background: var(--rose-wash); color: var(--rose); }
+.method.head, .method.options { background: rgba(255, 255, 255, 0.04); color: var(--dim); }
+
+/* The status code is the answer. It gets the size. */
+.resp-head {
+  padding: 12px 14px 11px;
+  gap: 18px;
+  align-items: flex-end;
+}
+.status-hero { display: flex; align-items: baseline; gap: 9px; }
+.status-hero .code {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  line-height: 0.9;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.status-hero .word {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.status-hero.good .code { color: var(--mint); text-shadow: 0 0 22px rgba(102, 195, 145, 0.25); }
+.status-hero.warn .code { color: var(--amber); text-shadow: 0 0 22px rgba(232, 179, 82, 0.25); }
+.status-hero.bad .code { color: var(--rose); text-shadow: 0 0 22px rgba(226, 100, 80, 0.25); }
+.status-hero.idle .code { color: var(--dim); font-size: 18px; }
+
+.pane-head .title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pane-head .title::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  background: var(--ember);
+  transform: translateY(-1px);
+}
+
+.rail-head { padding: 12px 12px 10px; }
+.rail-head .label { font-size: 10px; color: var(--bone-dim); letter-spacing: 0.16em; }
+
+/* Data visuals earn their space. */
+.bar-chart { height: 132px; gap: 2px; }
+.bar-chart .bar {
+  background: linear-gradient(180deg, #ff8a5c 0%, var(--ember) 38%, var(--ember-dim) 100%);
+  box-shadow: 0 -6px 18px rgba(255, 92, 40, 0.18);
+}
+.stat b { font-size: 22px; }
+.stat { background: linear-gradient(180deg, rgba(255, 255, 255, 0.022), transparent), var(--ink-850); }
+
+/* A grain that keeps large dark areas from reading as flat. */
+.shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  background-image: repeating-linear-gradient(45deg, #fff 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(6px) scale(0.997); }
+  to { opacity: 1; transform: none; }
+}
+.pane-response .code-block, .pane-response .assert-row { animation: arrive 260ms var(--ease) both; }
+.pane-response .assert-row:nth-child(2) { animation-delay: 40ms; }
+.pane-response .assert-row:nth-child(3) { animation-delay: 80ms; }
+.pane-response .assert-row:nth-child(4) { animation-delay: 120ms; }
+
+/* The idle response pane is a first impression, not a placeholder. */
+.idle-deck {
+  padding: 34px 30px 26px;
+  max-width: 560px;
+}
+.idle-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 14px;
+}
+.idle-kicker .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 4px var(--mint-wash);
+  animation: pulse 2.4s var(--ease) infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 3px var(--mint-wash); }
+  50% { box-shadow: 0 0 0 7px rgba(102, 195, 145, 0.04); }
+}
+.idle-deck h2 {
+  margin: 0 0 10px;
+  font-size: 30px;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  color: var(--bone);
+}
+.idle-deck p {
+  margin: 0 0 20px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.idle-actions { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+.idle-hint { font-size: 11px; color: var(--dim); display: flex; align-items: center; gap: 6px; }
+.idle-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
+}
+.idle-meta div { background: var(--ink-850); padding: 11px 12px; }
+.idle-meta b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--bone);
+  font-variant-numeric: tabular-nums;
+}
+.idle-meta span {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  line-height: 1.5;
+  display: block;
+  margin-top: 2px;
+}

@@ -397,6 +397,16 @@ export default function App() {
         </main>
 
         <ResponseView
+          summary={{
+            endpoints: collection ? collection.folders.reduce((n, f) => n + f.requests.length, 0) : 0,
+            assertions: collection
+              ? collection.folders.reduce(
+                  (n, f) => n + f.requests.reduce((m, r) => m + r.assertions.filter((a) => a.enabled).length, 0),
+                  0,
+                )
+              : 0,
+            environments: environments.length,
+          }}
           result={result}
           prepared={prepared}
           outcomes={outcomes}
