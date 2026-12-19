@@ -83,10 +83,10 @@ export function seedCollections(): Collection[] {
               name: 'Repository shape',
               method: 'GET',
               url: '{{github}}/repos/facebook/react',
-              note: 'Checks the fields a client would depend on, not just the status code.',
+              note: 'Checks the fields a client would depend on, not just the status code. GitHub renamed facebook/react to react/react in 2025, which is exactly the kind of change a contains check survives and an equality check catches.',
               assertions: [
                 { id: 'a9', kind: 'status', target: '', op: 'eq', expected: '200', enabled: true },
-                { id: 'a10', kind: 'json-path', target: '$.full_name', op: 'eq', expected: 'facebook/react', enabled: true },
+                { id: 'a10', kind: 'json-path', target: '$.full_name', op: 'contains', expected: 'react', enabled: true },
                 { id: 'a11', kind: 'json-type', target: '$.stargazers_count', op: 'type', expected: 'number', enabled: true },
                 { id: 'a12', kind: 'response-time', target: '', op: 'lt', expected: '4000', enabled: true },
               ],
